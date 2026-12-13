@@ -1,6 +1,10 @@
 # Reproducible browser integration suite
 
-Status: **implemented, not executed locally**. These scenarios are scheduled in GitHub Actions after publication; no passing E2E result is claimed until the workflow actually runs. Existing API/unit tests and manual browser checks are separate evidence.
+Status: **executed and passed in GitHub Actions** on commit `62ee8c6`. [Successful run](https://github.com/viniciuscribeiro/ai-agent-orchestrator/actions/runs/49058633802): 28 Python tests, production build, npm audit and both Chromium E2E scenarios passed (the workflow scenario on desktop and mobile). The automated browser tests ran on the CI runner, not locally.
+
+The scenario verifies real demo authentication, workflow launch, a visible approval gate before completion, human approval, completed history and persistence after page reload. Both viewport runs assert no horizontal document overflow. Saved and visually inspected captures: [desktop](screenshots/desktop.png), [mobile](screenshots/mobile.png). Screenshots show the post-reload completed history; no run is selected in the trace panel at that point.
+
+The first CI attempt exposed an exact-label selector issue: the nested textarea label included its content. Explicit accessible names now identify the objective and provider controls. Review also found idle WebSocket handlers did not consume disconnect events; they now observe disconnects and close after terminal status, with two regression tests. Workflow/job time bounds were added. The initial cancelled runs are not counted as successful evidence.
 
 The suite uses a real Chromium browser, compiled frontend and an actual Uvicorn backend. It does not mock backend responses or use paid services. Each repository has its own port and `data/e2e.sqlite3` database. The server is always started by Playwright (`reuseExistingServer: false`) so tests cannot silently reuse a user's running application. Stop another server on the repository's configured port before running.
 

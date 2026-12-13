@@ -1,8 +1,15 @@
 {
-  "Testes Python": "26 aprovados",
+  "Testes Python": "28 aprovados",
   "Dependências Python": "0 vulnerabilidades conhecidas na auditoria registrada",
   "Navegador": "Fluxo local inspecionado; detalhes em coordinator-review.md",
   "Dados": "Sintéticos / autorizados; limitações no README",
   "Hospedagem": "Apresentação estática; aplicação completa local",
-  "Custos contratados": "R$ 0"
+  "Custos contratados": "R$ 0",
+  "CI": "Aprovado: 28 testes Python, build, npm audit e 2 cenários E2E Chromium desktop/mobile",
+  "CI URL": "https://github.com/viniciuscribeiro/ai-agent-orchestrator/actions/runs/49058633802",
+  "CI commit": "62ee8c6",
+  "Capturas CI": [
+    "screenshots/desktop.png",
+    "screenshots/mobile.png"
+  ]
 }

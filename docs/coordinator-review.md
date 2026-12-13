@@ -2,7 +2,7 @@
 
 ## Evidência executada
 
-- `26` testes Python aprovados; saída em `coordinator-tests.txt`.
+- `28` testes Python aprovados; saída em `coordinator-tests.txt`.
 - Build TypeScript/Vite executado pela frente responsável; logs locais no diretório docs.
 - Auditoria Python de dependências travadas: zero vulnerabilidades conhecidas encontradas no momento da consulta (`dependency-audit.json`).
 - Bandit sobre backends: zero findings finais; gerador pseudoaleatório do mercado usado exclusivamente para dados sintéticos, com justificativa explícita.
@@ -15,9 +15,11 @@ Login demonstrativo, execução do DAG starter, dois ramos concluídos, aprovaç
 
 Verificação interativa realizada via browser automation no Chromium local. Não confundir com execução automatizada do suite Playwright: os resultados deste último ficam no GitHub Actions após publicação.
 
+Após publicação, o [run 49058633802](https://github.com/viniciuscribeiro/ai-agent-orchestrator/actions/runs/49058633802) aprovou 28 testes Python e 2 execuções E2E Chromium (desktop e mobile), além de build e npm audit. Capturas completas foram inspecionadas e preservadas em `screenshots/desktop.png` e `screenshots/mobile.png`; metodologia e correções em `e2e.md`.
+
 ## Correções verificadas
 
-Separação de reservas e consumo, validação de tokens não negativos e contratos de provider, aprovação assíncrona, suporte WebSocket real e recuperação interrupted ao reiniciar.
+Separação de reservas e consumo, validação de tokens não negativos e contratos de provider, aprovação assíncrona, suporte WebSocket real e recuperação interrupted ao reiniciar. Rodada posterior: regressões para desconexão de streams WebSocket ociosos e encerramento após status terminal; campos Objetivo/Provedor receberam nomes acessíveis explícitos. Os 28 testes foram reexecutados localmente após essas correções, e o smoke HTTP/WebSocket passou novamente.
 
 ## Limites da validação
 
