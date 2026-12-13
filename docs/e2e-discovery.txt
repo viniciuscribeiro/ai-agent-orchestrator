@@ -1,0 +1,8 @@
+
+> portfolio-ui@0.1.0 test:e2e
+> playwright test --list
+
+Listing tests:
+  [desktop-chromium] › workflow.spec.ts:3:1 › demo workflow pauses for approval, then completes with persistent history
+  [mobile-chromium] › workflow.spec.ts:3:1 › demo workflow pauses for approval, then completes with persistent history
+Total: 2 tests in 1 file

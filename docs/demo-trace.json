@@ -1,0 +1,29 @@
+[
+  {
+    "title": "Start the configured dependency-aware DAG",
+    "facts": {
+      "Workflow": "Research & review",
+      "Mode": "Deterministic demonstration, no LLM",
+      "Independent branches": "research + review",
+      "Sensitive step": "synthesis requires human approval"
+    }
+  },
+  {
+    "title": "Approve the coordinator step through the API",
+    "facts": {
+      "Approval requested": true,
+      "Approval submitted": true,
+      "Events recorded": 11,
+      "Completed node steps": 3
+    }
+  },
+  {
+    "title": "Inspect the persisted completed execution",
+    "facts": {
+      "Final status": "completed",
+      "Token estimates": 416,
+      "Memory outputs": 3,
+      "Scope": "Real executor, deterministic generated outputs"
+    }
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "http": "passed",
+  "websocket": "passed",
+  "events_received": 5,
+  "run_status": "completed"
+}

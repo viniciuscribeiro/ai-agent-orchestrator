@@ -1,0 +1,19 @@
+{
+  "scope": "In-process TestClient, real SQLite, deterministic demo provider with 120ms simulated per-node delay. No model-quality measurement.",
+  "python": "3.12.10",
+  "platform": "Windows",
+  "results": {
+    "parallel": {
+      "runs": 10,
+      "median_ms": 184.015,
+      "p95_ms": 342.874,
+      "throughput_runs_per_second": 4.808
+    },
+    "sequential": {
+      "runs": 10,
+      "median_ms": 302.022,
+      "p95_ms": 317.86,
+      "throughput_runs_per_second": 3.294
+    }
+  }
+}
