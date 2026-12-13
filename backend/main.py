@@ -235,6 +235,9 @@ async def stream(websocket: WebSocket, run_id: str):
     await websocket.accept()
     try:
         handshake = await asyncio.wait_for(websocket.receive_json(), 5)
+        if not isinstance(handshake, dict):
+            await websocket.close(code=1008)
+            return
         try:
             authorized("Bearer " + str(handshake.get("token", "")))
         except HTTPException:
@@ -246,7 +249,22 @@ async def stream(websocket: WebSocket, run_id: str):
             if batch:
                 await websocket.send_json(batch)
                 cursor = batch[-1]["id"]
-            await asyncio.sleep(0.25)
+                if any(
+                    event["kind"] == "status"
+                    and event["payload"].get("status")
+                    in {"completed", "failed", "cancelled", "interrupted"}
+                    for event in batch
+                ):
+                    await websocket.close(code=1000)
+                    return
+            # Receive disconnects even while no new events are emitted. Otherwise
+            # idle streams survive page navigation and block graceful shutdown.
+            try:
+                message = await asyncio.wait_for(websocket.receive(), 0.25)
+                if message["type"] == "websocket.disconnect":
+                    return
+            except asyncio.TimeoutError:
+                pass
     except (WebSocketDisconnect, asyncio.TimeoutError, RuntimeError):
         return
 
