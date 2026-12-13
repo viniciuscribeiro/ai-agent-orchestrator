@@ -307,6 +307,7 @@ function App() {
                     <label>
                       Objetivo
                       <textarea
+                        aria-label="Objetivo"
                         value={task}
                         onChange={(e) => setTask(e.target.value)}
                         maxLength={8000}
@@ -329,6 +330,7 @@ function App() {
                       <label>
                         Provedor
                         <select
+                          aria-label="Provedor"
                           value={mode}
                           onChange={(e) => setMode(e.target.value)}
                         >
